@@ -4,8 +4,8 @@
 
 using namespace std;
 
-void S(int &n, double x, double &s, double eps);
-void A(int n, double x, double &a);
+double S(int &n, double x, double s, double eps);
+double A(int n, double x, double a);
 
 int main()
 {
@@ -29,7 +29,7 @@ int main()
 	x = xp;
 	while (x <= xk)
 	{
-		S(n, x, s, eps);
+		s = S(n, x, s, eps);
 
 		cout << "|" << setw(7) << setprecision(2) << x << " |"
 			<< setw(16) << setprecision(8) << log((1 + x) / (1 - x)) << " |"
@@ -42,20 +42,23 @@ int main()
 	return 0;
 }
 
-void S(int& n, double x, double& s, double eps)
+double S(int& n, double x, double s, double eps)
 {
 	double a = x;
 	s = a;
 	n = 0;
 	do {
 		n++;
-		A(n, x, a);
+		a = A(n, x, a);
 		s += a;
 	} while (abs(a) >= eps);
 	s *= 2;
+
+	return s;
 }
 
-void A(int n, double x, double &a)
+double A(int n, double x, double a)
 {
 	a *= x * x * (2.0 * n - 1) / (2.0 * n + 1);
+	return a;
 }
