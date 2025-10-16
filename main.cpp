@@ -9,7 +9,7 @@ void A(int n, double x, double &a);
 
 int main()
 {
-	double xp, xk, x, dx, eps, a = 0, R = 0, s = 0;
+	double xp, xk, x, dx, eps, s = 0;
 	int n = 0;
 
 	cout << "xp = "; cin >> xp;
